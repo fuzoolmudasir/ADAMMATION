@@ -90,8 +90,12 @@ window.SITE = {
   // visualizers
   // visualizers: YouTube ID (thumbnail comes from YouTube), or a local looping .mp4 in "video" with a still in "img"
   visualizers: [
-    { title: "Cash", artist: "KhullarG ft. ThugsFromOverseas & Ishh", year: 2025, role: "Official lyrical video", youtube: "Ahni9A7Vi4A" },
+    { title: "Cash", artist: "KhullarG ft. ThugsFromOverseas & Ishh", year: 2026, role: "Official lyrical video", youtube: "Ahni9A7Vi4A" },
+    { title: "Paas Tere", artist: "Josh Palijo x Ali Soomro", year: 2026, role: "Official visualizer", youtube: "byfGYKW0EY8" },
+    { title: "Opium", artist: "Savage", year: 2026, role: "Official audio visual", youtube: "uXOB4lzCXX8" },
+    { title: "Tools", artist: "AliSoomroMusic, Afusic & Derwaish", year: 2026, role: "Official visualizer · Birds in the Trap", youtube: "yZIf2ubp9Z8" },
     { title: "Safar 2", artist: "AHSAN & Talhah Yunus", year: 2025, role: "Official visualiser", youtube: "YxkOQ5BG0vI" },
-    { title: "Tools", artist: "AliSoomroMusic, Afusic & Derwaish", year: 2024, role: "Official visualizer · Birds in the Trap", youtube: "yZIf2ubp9Z8" }
+    { title: "Nasha", artist: "AHSAN, Maanu & Rovalio", year: 2025, role: "Official visualiser", youtube: "K2TQ4n-3wmE" },
+    { title: "Broken Heart", artist: "AHSAN", year: 2025, role: "Visualizer · Streets of Punjab (EP)", youtube: "rTszCrhOzE8" }
   ]
 };

@@ -120,7 +120,7 @@
     return `<button class="pop" type="button" data-open="${g}" data-i="${i}" data-cur="View" tabindex="-1"
       style="--x:${x.toFixed(2)}cqw;--y:${y.toFixed(2)}cqw;--t:${t}deg;--k:${k}" aria-label="${esc(it.title)}"><img src="${esc(it.img)}" alt="" loading="lazy" decoding="async"></button>`;
   }).join("");
-  if (reelPops) $("#hint").textContent = "Hover the record. The reels come out. Hover a reel for sound.";
+  if (reelPops) $("#hint").textContent = "Hover the record and the reels come out. Hover one to hear it.";
 
   // counts in the hero tracklist + badge
   const nArt = groups.art.length;
@@ -244,7 +244,7 @@
     vinyl.addEventListener("pointerenter", () => setOpen(true));
     deck.addEventListener("pointerleave", () => setOpen(false));
   } else {
-    $("#hint").textContent = "Tap the record. The covers come out.";
+    $("#hint").textContent = "Tap the record and the reels come out. Tap one to watch.";
   }
   vinyl.addEventListener("click", () => setOpen(!deck.classList.contains("open")));
   deck.addEventListener("focusout", e => { if (e.relatedTarget && !deck.contains(e.relatedTarget)) setOpen(false); });
@@ -425,11 +425,11 @@
   /* ---------- copy email ---------- */
   const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); };
   $("#copy").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(S.email); toast("Email copied"); }
+    try { await navigator.clipboard.writeText(S.email); toast("Copied. Talk soon."); }
     catch (e) {
       const r = document.createRange(); r.selectNodeContents($("#email"));
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      toast("Selected. Press Ctrl/⌘ + C");
+      toast("Selected. Press ⌘ + C to copy");
     }
   });
 }
