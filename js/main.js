@@ -405,9 +405,25 @@
       if (window.SFX.on) sfx("select");
     });
   }
+  /* ---------- light / dark toggle ---------- */
+  const thm = $("#thm"), root = document.documentElement, tc = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = t => {
+    root.dataset.theme = t;
+    if (thm) thm.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    if (tc) tc.content = t === "dark" ? "#0d0d0d" : "#f5f3ef";
+  };
+  applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+  if (thm) thm.addEventListener("click", () => {
+    const t = root.dataset.theme === "dark" ? "light" : "dark";
+    root.classList.add("theming");
+    applyTheme(t);
+    try { localStorage.setItem("adm-theme", t); } catch (e) {}
+    setTimeout(() => root.classList.remove("theming"), 500);
+    sfx("select");
+  });
   document.addEventListener("click", e => {
     const t = e.target;
-    if (t.closest("#snd")) return;
+    if (t.closest("#snd, #thm")) return;
     if (t.closest("#vinyl")) return sfx(deck.classList.contains("open") ? "back" : "power");
     const o = t.closest("[data-open]");
     if (o) return sfx(o.dataset.open === "art" ? "coin" : "up");

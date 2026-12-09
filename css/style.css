@@ -60,6 +60,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .snd svg{width:18px;height:18px}
 .snd .off{display:none}
 .snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:block}
+.thm svg{transition:transform .5s var(--ease)}.thm:hover svg{transform:rotate(-25deg)}
+.thm .sun{display:none}:root[data-theme=dark] .thm .moon{display:none}:root[data-theme=dark] .thm .sun{display:block}
+:root.theming,:root.theming *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
 
 /* ---------- views ---------- */
 .view{animation:viewIn .7s var(--ease) both}
@@ -346,3 +349,12 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 }
 @media (max-width:480px){.tracks em{display:none}}
 @media (hover:none){.cur,.peek{display:none}}
+
+/* ---------- dark mode: text and shapes on the gradient ---------- */
+:root[data-theme=dark] :is(.when,.tag,.h-scroll,.contact .top,.contact h2,.foot){color:#f2f2ee}
+:root[data-theme=dark] .tag i{background:#f2f2ee}
+:root[data-theme=dark] .when mark{color:#0e0e0e}
+:root[data-theme=dark] .glass{background:#f2f2ee;border-color:#f2f2ee;color:#0e0e0e}
+:root[data-theme=dark] .scene .px{opacity:.5}
+:root[data-theme=dark] .glass:hover{background:var(--acc);border-color:var(--acc);color:#0e0e0e}
+@media (max-width:480px){.nav a{padding:8px 7px}.nav .snd{width:34px;height:34px;margin-left:2px}.brand{font-size:15px;gap:7px}}
